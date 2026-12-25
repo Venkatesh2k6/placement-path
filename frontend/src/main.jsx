@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Capacitor} from '@capacitor/core';
-import {LayoutDashboard, FileText, ScanSearch, BriefcaseBusiness, MessagesSquare, Compass, UserRound, Sparkles, ArrowUpRight, ArrowRight, Target, TrendingUp, ChartNoAxesCombined, GraduationCap, PanelLeftClose, Menu, LogOut, Check, UploadCloud, BookOpen, CircleHelp, Layers3, Zap, ChevronRight, LockKeyhole} from 'lucide-react';
+import {LayoutDashboard, FileText, ScanSearch, BriefcaseBusiness, MessagesSquare, Compass, UserRound, Sparkles, ArrowUpRight, ArrowRight, Target, TrendingUp, ChartNoAxesCombined, GraduationCap, PanelLeftClose, Menu, LogOut, Check, UploadCloud, BookOpen, Wifi, WifiOff, Layers3, Zap, ChevronRight, LockKeyhole} from 'lucide-react';
 import './style.css';
 import Workspace from './workspace.jsx';
 
@@ -11,7 +11,8 @@ const nav = [
 ];
 const demo = {overall:76,ats:82,skill:74,interview:68,practice:80,rounds:4,history:[],suggestions:[]};
 const nativeApp = Capacitor.isNativePlatform();
-const apiAddress = () => nativeApp ? (localStorage.getItem('placement_api_url') || '') : '';
+const defaultMobileServer = 'https://placement-path-demo.onrender.com';
+const apiAddress = () => nativeApp ? (localStorage.getItem('placement_api_url') || defaultMobileServer) : '';
 async function api(path, options={}) {
   const address = apiAddress();
   if(nativeApp && !address) throw new Error('Connect your Placement Path server first.');
@@ -21,11 +22,14 @@ async function api(path, options={}) {
   return data;
 }
 const json = (method,body) => ({method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+if (nativeApp && import.meta.env.VITE_ANDROID_SMOKE_TEST === '1') {
+  import('./mobileSmoke.js').then(({runMobileSmoke})=>runMobileSmoke(api,json));
+}
 function App(){
   const [user,setUser]=useState(null), [page,setPage]=useState('Dashboard'), [auth,setAuth]=useState(''), [metrics,setMetrics]=useState(demo), [roles,setRoles]=useState([]), [error,setError]=useState(''), [mobile,setMobile]=useState(false);
-  const [endpoint,setEndpoint]=useState(apiAddress), [connection,setConnection]=useState(()=>nativeApp && !apiAddress()), [connectionAttempt,setConnectionAttempt]=useState(0);
+  const [endpoint,setEndpoint]=useState(apiAddress), [connection,setConnection]=useState(false), [connectionAttempt,setConnectionAttempt]=useState(0), [serverState,setServerState]=useState('connecting');
   async function refresh(){const d=await api('/dashboard');setMetrics(d);}
-  useEffect(()=>{if(nativeApp && !endpoint) return;setError('');api('/roles').then(setRoles).catch(()=>setError('Unable to reach the server. Check your connection settings.'));api('/me').then(u=>{setUser(u);refresh().catch(()=>{});}).catch(()=>{});},[endpoint,connectionAttempt]);
+  useEffect(()=>{if(nativeApp && !endpoint) return;setError('');setServerState('connecting');api('/roles').then(r=>{setRoles(r);setServerState('connected');if(nativeApp) console.info('Placement Path API connected');}).catch(()=>{setServerState('offline');if(nativeApp) console.warn('Placement Path API unavailable');setError('Unable to reach the server. Check your connection settings.');});api('/me').then(u=>{setUser(u);refresh().catch(()=>{});}).catch(()=>{});},[endpoint,connectionAttempt]);
   function connect(address){localStorage.setItem('placement_api_url',address);setEndpoint(address);setConnectionAttempt(n=>n+1);setConnection(false);setUser(null);setMetrics(demo);setPage('Dashboard');}
   function navigate(p){setMobile(false);setError('');if(!user && p!=='Dashboard'){setAuth('Login');return;}setPage(p);}
   async function logout(){try{await api('/logout',{method:'POST'});setUser(null);setMetrics(demo);setPage('Dashboard');}catch(e){setError(e.message);}}
@@ -39,7 +43,7 @@ function App(){
     {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
     <main>
       <header className="topbar"><div className="crumb"><button className="menu iconbtn" onClick={()=>setMobile(true)}><Menu size={21}/></button><span>Workspace</span><ChevronRight size={15}/><b>{page}</b></div>
-        <div className="account">{nativeApp&&<button className="iconbtn" title="Server connection" aria-label="Server connection" onClick={()=>setConnection(true)}><CircleHelp size={19}/></button>}{user?<><span className="avatar">{user.name.slice(0,1).toUpperCase()}</span><b>{user.name}</b><button className="iconbtn" title="Sign out" onClick={logout}><LogOut size={18}/></button></>:<><button className="plain" onClick={()=>nativeApp&&!endpoint?setConnection(true):setAuth('Login')}>Sign in</button><button className="primary compact" onClick={()=>nativeApp&&!endpoint?setConnection(true):setAuth('Register')}>Create account <ArrowRight size={15}/></button></>}</div>
+        <div className="account">{nativeApp&&<button className="iconbtn" title={'Server '+serverState} aria-label={'Server '+serverState} onClick={()=>setConnection(true)}>{serverState==='offline'?<WifiOff size={19}/>:<Wifi size={19}/>}</button>}{user?<><span className="avatar">{user.name.slice(0,1).toUpperCase()}</span><b>{user.name}</b><button className="iconbtn" title="Sign out" onClick={logout}><LogOut size={18}/></button></>:<><button className="plain" onClick={()=>setAuth('Login')}>Sign in</button><button className="primary compact" onClick={()=>setAuth('Register')}>Create account <ArrowRight size={15}/></button></>}</div>
       </header>
       <div className="content">
         {error&&<div className="error">{error}</div>}

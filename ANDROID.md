@@ -25,9 +25,9 @@ The APK is written to `frontend/android/app/build/outputs/apk/debug/app-debug.ap
 
 ## Connect the app
 
-Start the Python backend using the instructions in README.md. For the Android app, make the API available at a reachable HTTPS origin. The app's connection screen accepts an address such as `https://placement.example.com`. Enter the origin without an `/api` suffix. Use the help icon in the app header to change it later.
+The Android app connects by default to `https://placement-path-demo.onrender.com`. The Wi-Fi icon in the app header opens connection settings. To use another backend, enter its HTTPS origin without an `/api` suffix.
 
-The Android app does not include the Python runtime or SQLite database. A phone's localhost refers to the phone itself. A publicly hosted or otherwise reachable HTTPS backend is needed for full functionality. Keep the local web app's Vite server separate from the API address.
+The Android app does not include the Python runtime or SQLite database. A phone's localhost refers to the phone itself. A reachable HTTPS backend is needed for full functionality. The free demo may take time to wake and may lose saved data on restart.
 
 ## Update the Android interface
 

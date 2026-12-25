@@ -1,5 +1,7 @@
 # Placement Path
 
+[Live demo](https://placement-path-demo.onrender.com) · [Android APK](https://github.com/Venkatesh2k6/placement-path/releases/tag/v1.0.1-android-demo)
+
 A local-first placement preparation workspace for college students. Analyze a resume, explore career fit, practice interview rounds and track progress in a React dashboard. A separate Streamlit view explores local assessment history.
 
 ## Features
