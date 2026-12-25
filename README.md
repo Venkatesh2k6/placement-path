@@ -103,7 +103,17 @@ See [backend/api.md](backend/api.md) for routes and request formats.
 
 ## Screenshots
 
-The dashboard opens with a sample preview. For portfolio screenshots, create a fictional student account, complete the workflow and capture the dashboard, resume results and interview feedback using Windows Snipping Tool. Save the images in docs/screenshots and add links here before publishing. No real student data should appear in screenshots.
+Screenshots use a fictional student profile.
+
+![Student dashboard](docs/screenshots/student-dashboard.jpg)
+
+![Career predictions](docs/screenshots/career-predictions.jpg)
+
+![Sample dashboard](docs/screenshots/dashboard.jpg)
+
+## Hosting
+
+See [deployment instructions](DEPLOYMENT.md) for the Docker image and Render demo Blueprint. The free demo's SQLite data is temporary.
 
 ## GitHub publication
 

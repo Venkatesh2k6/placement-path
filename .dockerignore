@@ -1,0 +1,13 @@
+.git
+.env
+.venv
+**/node_modules
+**/dist
+**/build
+**/.gradle
+**/__pycache__
+**/*.sqlite*
+**/*.db
+instance
+frontend/android
+docs/screenshots

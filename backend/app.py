@@ -1,12 +1,13 @@
 """Placement Path API. Run with python -m backend.app."""
 import io
 import os
+from pathlib import Path
 from datetime import datetime, timezone
 
 import pymupdf as fitz
 from docx import Document
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from flask_login import LoginManager, UserMixin, current_user, login_user, logout_user, login_required
 from flask_sqlalchemy import SQLAlchemy
@@ -52,7 +53,8 @@ def unauthorized():
 
 
 def create_app(config=None):
-    app = Flask(__name__)
+    web_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+    app = Flask(__name__, static_folder=str(web_dist), static_url_path="")
     app.config.update(SECRET_KEY=os.environ.get("SECRET_KEY") or os.urandom(32),
                       SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL", "sqlite:///placement.db"),
                       SQLALCHEMY_TRACK_MODIFICATIONS=False, MAX_CONTENT_LENGTH=5 * 1024 * 1024,
@@ -72,6 +74,16 @@ def create_app(config=None):
         db.session.add(Assessment(user_id=current_user.id, kind=kind, result=result))
         db.session.commit()
         return jsonify(result)
+
+    @app.get("/")
+    def web_home():
+        if not (web_dist / "index.html").exists():
+            return jsonify(message="Placement Path API is running. Start Vite for the web interface.")
+        return send_from_directory(web_dist, "index.html")
+
+    @app.get("/api/health")
+    def health():
+        return jsonify(status="ok")
 
     @app.errorhandler(413)
     def too_large(_):
