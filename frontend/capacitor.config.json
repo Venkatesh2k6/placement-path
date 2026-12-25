@@ -1,0 +1,9 @@
+{
+  "appId": "com.placementpath.student",
+  "appName": "Placement Path",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {"enabled": true},
+    "CapacitorCookies": {"enabled": true}
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Data Analyst",
+    "description": "Explore data and communicate business insights.",
+    "skills": [
+      "Python",
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Statistics",
+      "Data Visualization"
+    ],
+    "topics": [
+      "SQL joins and window functions",
+      "Dashboard design",
+      "Descriptive statistics"
+    ]
+  },
+  {
+    "name": "Data Scientist",
+    "description": "Build statistical models and experiments from data.",
+    "skills": [
+      "Python",
+      "SQL",
+      "Statistics",
+      "Machine Learning",
+      "Pandas",
+      "Data Visualization"
+    ],
+    "topics": [
+      "Model validation",
+      "Feature engineering",
+      "Statistical inference"
+    ]
+  },
+  {
+    "name": "Python Developer",
+    "description": "Build Python services and automation tools.",
+    "skills": [
+      "Python",
+      "Flask",
+      "SQL",
+      "Git",
+      "REST APIs",
+      "Testing"
+    ],
+    "topics": [
+      "REST service design",
+      "Python testing",
+      "Database integration"
+    ]
+  },
+  {
+    "name": "Software Developer",
+    "description": "Design and maintain application features.",
+    "skills": [
+      "JavaScript",
+      "Git",
+      "Data Structures",
+      "Algorithms",
+      "Testing",
+      "SQL"
+    ],
+    "topics": [
+      "Data structures",
+      "Application architecture",
+      "Unit testing"
+    ]
+  },
+  {
+    "name": "Machine Learning Engineer",
+    "description": "Develop and deploy reliable machine learning systems.",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "TensorFlow",
+      "Docker",
+      "Git",
+      "Statistics"
+    ],
+    "topics": [
+      "Model deployment",
+      "ML pipelines",
+      "Model monitoring"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Placement Path</string>
+    <string name="title_activity_main">Placement Path</string>
+    <string name="package_name">com.placementpath.student</string>
+    <string name="custom_url_scheme">com.placementpath.student</string>
+</resources>
