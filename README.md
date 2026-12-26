@@ -1,10 +1,12 @@
 # Placement Path
 
-[Live demo](https://placement-path-demo.onrender.com) · [Android APK](https://github.com/Venkatesh2k6/placement-path/releases/tag/v1.0.1-android-demo)
+[Live demo](https://placement-path-demo.onrender.com) · [Android APK](https://github.com/Venkatesh2k6/placement-path/releases/tag/v1.0.2-android-demo)
 
 A local-first placement preparation workspace for college students. Analyze a resume, explore career fit, practice interview rounds and track progress in a React dashboard. A separate Streamlit view explores local assessment history.
 
 ## Features
+
+- Searchable Indian institution directory, categorized technical and workplace skills, interests and project starters. See [directory sources and coverage](docs/INSTITUTION_DIRECTORY.md).
 
 - PDF and DOCX text extraction, section checks, skill detection and job-description comparison
 - Role-specific skill gaps and learning topics

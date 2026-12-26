@@ -70,3 +70,25 @@ def test_empty_profile_requires_input(client):
     register(client)
     assert client.post("/api/career", json={"role": "Data Analyst"}).status_code == 400
 
+
+def test_institution_search_and_profile_choices(client):
+    states = client.get("/api/institutions/states").json
+    assert "Maharashtra" in states
+    matches = client.get("/api/institutions", query_string={"q": "Indian Institute of Technology Bombay"}).json
+    assert matches and any("Bombay" in row["name"] for row in matches)
+    assert all(row["state"] == "Maharashtra" for row in client.get(
+        "/api/institutions", query_string={"q": "college", "state": "Maharashtra"}
+    ).json)
+    assert client.get("/api/institutions").json
+    options = client.get("/api/profile-options").json
+    assert "Python" in options["technical"]["Programming"]
+    assert "Teamwork" in options["soft"]
+    assert "Reading" in options["interests"]["Learning & activities"]
+    register(client)
+    profile = {"institution": "Example College", "qualification": "B.Tech",
+               "technical_skills": ["Python"], "soft_skills": ["Teamwork"],
+               "interest_tags": ["Reading"], "skills": "Python, Teamwork"}
+    saved = client.put("/api/profile", json=profile)
+    assert saved.json["profile"]["technical_skills"] == ["Python"]
+    assert client.get("/api/me").json["profile"]["interest_tags"] == ["Reading"]
+

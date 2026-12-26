@@ -1,9 +1,9 @@
 import React,{useEffect,useState} from 'react';
 import {FileText,Target,BriefcaseBusiness,MessagesSquare,Compass,UserRound,UploadCloud,ArrowRight,Check,BookOpen} from 'lucide-react';
+import ProfileForm from './ProfileForm.jsx';
 const icons={'Resume Analyzer':FileText,'Skill Gap':Target,'Job Matches':BriefcaseBusiness,'Mock Interview':MessagesSquare,'Career Predictor':Compass,'My Profile':UserRound};
 export default function Workspace({page,roles,user,setUser,refresh,api,json}){
   const [role,setRole]=useState('Data Analyst'),[category,setCategory]=useState('Technical'),[result,setResult]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[question,setQuestion]=useState(''),[round,setRound]=useState(0);
-  const [profile,setProfile]=useState(user.profile||{});
   const Icon=icons[page];
   useEffect(()=>{setResult(null);setError('');setRound(0);},[page]);
   useEffect(()=>{
@@ -12,7 +12,6 @@ export default function Workspace({page,roles,user,setUser,refresh,api,json}){
   async function run(fn){setBusy(true);setError('');try{await fn();}catch(e){setError(e.message);}finally{setBusy(false);}}
   const career=()=>run(async()=>{setResult(await api('/career',json('POST',{role})));await refresh();});
   function submitResume(e){e.preventDefault();const form=new FormData(e.target);run(async()=>{setResult(await api('/resume',{method:'POST',body:form}));await refresh();});}
-  function submitProfile(e){e.preventDefault();run(async()=>{const u=await api('/profile',json('PUT',profile));setUser(u);setResult({saved:true});});}
   function submitAnswer(e){e.preventDefault();const answer=new FormData(e.target).get('answer');run(async()=>{setResult(await api('/interview',json('POST',{role,category,answer,round})));await refresh();});}
   const roleSelect=<label>Career role<select value={role} onChange={e=>{setRole(e.target.value);setRound(0);setResult(null);}}>{roles.map(r=><option key={r.name}>{r.name}</option>)}</select></label>;
   return <>
@@ -21,7 +20,7 @@ export default function Workspace({page,roles,user,setUser,refresh,api,json}){
     <div className="panel workspace">
       <div className="paneltitle"><Icon size={21}/><h2>{page==='My Profile'?'Student details':'Assessment workspace'}</h2></div>
       {page==='Resume Analyzer'?<form onSubmit={submitResume}><label>Resume file · PDF or DOCX, up to 5 MB<input type="file" name="file" accept=".pdf,.docx" required/></label><label>Job description (optional)<textarea name="job_description" rows="5" placeholder="Paste a job description to compare skills"/></label><button className="primary" disabled={busy}><UploadCloud size={17}/> Analyze resume</button></form>:
-      page==='My Profile'?<form onSubmit={submitProfile}>{['education','projects','interests','skills'].map(k=><label key={k}>{k[0].toUpperCase()+k.slice(1)}<textarea rows="2" value={profile[k]||''} onChange={e=>setProfile({...profile,[k]:e.target.value})}/></label>)}<button className="primary" disabled={busy}>Save profile</button></form>:
+      page==='My Profile'?<ProfileForm key={user.id} user={user} setUser={setUser} api={api} json={json}/>:
       page==='Mock Interview'?<><div className="formrow">{roleSelect}<label>Question type<select value={category} onChange={e=>{setCategory(e.target.value);setRound(0);setResult(null);}}>{['Technical','Aptitude','HR','Behavioral'].map(c=><option key={c}>{c}</option>)}</select></label></div><div className="question"><small>ROUND {round+1}</small><h3>{question||'Loading question…'}</h3></div><form onSubmit={submitAnswer} key={role+category+round}><label>Your answer<textarea name="answer" rows="5" required/></label><button className="primary" disabled={busy||!question}>Evaluate answer <ArrowRight size={16}/></button></form>{result&&<button className="secondary" onClick={()=>{setRound(round+1);setResult(null);}}>Next round</button>}</>:
       <>{roleSelect}<p className="muted">Uses skills from your latest resume and saved profile. Add skills in My Profile if you have not uploaded a resume.</p><button className="primary" onClick={career} disabled={busy}>Calculate recommendations <ArrowRight size={16}/></button></>}
     </div>

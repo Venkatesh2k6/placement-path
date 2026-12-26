@@ -1,0 +1,16 @@
+{
+  "qualifications": ["Class 12", "Diploma", "ITI", "B.Tech", "B.E.", "B.Sc", "BCA", "BBA", "B.Com", "B.A.", "B.Des", "MBBS", "M.Tech", "M.E.", "M.Sc", "MCA", "MBA", "M.Com", "M.A.", "M.Des", "PhD", "Other"],
+  "technical": {
+    "Programming": ["Python", "Java", "JavaScript", "TypeScript", "C", "C++", "C#", "Go", "Rust", "R", "Kotlin", "Swift", "PHP", "SQL"],
+    "Data & AI": ["Pandas", "NumPy", "Statistics", "Data Visualization", "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "TensorFlow", "PyTorch", "Power BI", "Tableau", "Excel", "Scikit-learn"],
+    "Development": ["HTML", "CSS", "React", "Angular", "Node.js", "Flask", "Django", "FastAPI", "REST APIs", "Git", "Testing", "Data Structures", "Algorithms"],
+    "Cloud & tools": ["Docker", "Kubernetes", "AWS", "Azure", "Google Cloud", "Linux", "MongoDB", "PostgreSQL", "Figma"]
+  },
+  "soft": ["Communication", "Teamwork", "Leadership", "Problem Solving", "Critical Thinking", "Time Management", "Adaptability", "Presentation", "Creativity", "Collaboration", "Decision Making", "Negotiation", "Emotional Intelligence", "Project Management"],
+  "interests": {
+    "Sports & fitness": ["Cricket", "Football", "Badminton", "Basketball", "Volleyball", "Chess", "Athletics", "Swimming", "Yoga", "Cycling"],
+    "Arts & culture": ["Drawing", "Painting", "Photography", "Music", "Dance", "Theatre", "Writing", "Film", "Design", "Crafts"],
+    "Learning & activities": ["Reading", "Debate", "Volunteering", "Coding clubs", "Hackathons", "Robotics", "Entrepreneurship", "Community service", "Travel", "Gaming"]
+  },
+  "projectIdeas": ["Data dashboard", "Web application", "Mobile app", "ML prediction", "NLP chatbot", "Computer vision", "IoT prototype", "Research project", "College club project"]
+}

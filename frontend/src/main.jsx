@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {Capacitor} from '@capacitor/core';
 import {LayoutDashboard, FileText, ScanSearch, BriefcaseBusiness, MessagesSquare, Compass, UserRound, Sparkles, ArrowUpRight, ArrowRight, Target, TrendingUp, ChartNoAxesCombined, GraduationCap, PanelLeftClose, Menu, LogOut, Check, UploadCloud, BookOpen, Wifi, WifiOff, Layers3, Zap, ChevronRight, LockKeyhole} from 'lucide-react';
 import './style.css';
+import './theme.css';
 import Workspace from './workspace.jsx';
 
 const nav = [

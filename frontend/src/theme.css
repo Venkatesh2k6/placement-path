@@ -1,0 +1,48 @@
+/* Plum, jade and coral accents for the Placement Path workspace. */
+:root{--blue:#087d78;--navy:#302039;--muted:#665c6c;--line:#e8e0df;color:#302039;background:#f8f5f1}
+body{background:radial-gradient(ellipse at 100% 0%,#f0e6ee 0,transparent 36%),#f8f5f1}
+.sidebar{background:linear-gradient(165deg,#34223f 0%,#261c36 55%,#192e38 100%);color:#e3d7e6}
+.brand{border-color:#55405b}
+.brandmark,.sideicon{background:linear-gradient(145deg,#f58e72,#d45c74 55%,#9d4f88);box-shadow:0 5px 16px #190c2440}
+.brand strong span{color:#ffc3a7}.brand small,.navlabel{color:#c3acc4}
+.navitem{color:#e0d4e3}.navitem:hover{background:#51384f}.navitem.active{background:linear-gradient(100deg,#754166,#554066);box-shadow:inset 3px 0 #ffb18b}
+.sidecard{background:linear-gradient(145deg,#51364e,#263b43);border-color:#71536b}.sidecard p{color:#e1cddd}.sidecard button{color:#8be0cf}
+.topbar{background:#fffaf6e8;border-color:var(--line)}
+h1,.paneltitle h2{color:#35243d}.eyebrow{color:#865178}.dot{background:#df735d;box-shadow:0 0 0 3px #f8dfd7}
+.hero{background:linear-gradient(115deg,#382447 0%,#623b65 43%,#087d78 100%);box-shadow:0 8px 22px #58344c25}
+.hero:before{background:radial-gradient(ellipse at 90% 10%,#b7e9d94d,transparent 42%),radial-gradient(ellipse at 35% 100%,#ffad7340,transparent 45%)}
+.heroart{filter:hue-rotate(-34deg)}.herotag{color:#fff0de;border-color:#ffffff35}.herotext p,.heroscore span{color:#f1dfeb}.herotrack i{background:linear-gradient(90deg,#ffa986,#8ee7cc)}
+.primary{background:linear-gradient(110deg,#087d78,#176e72);box-shadow:0 3px 10px #087d7833}.primary:hover{background:#096b67}
+.metric,.panel{background:#fffdfb;border-color:#e9e0df;box-shadow:0 4px 14px #583b4e0d}
+.blue{--accent:#087d78;--tint:#dff3ed}.violet{--accent:#8955a4;--tint:#f0e6f6}.teal{--accent:#23826c;--tint:#e0f1e8}.amber{--accent:#c66543;--tint:#ffebe0}
+.badge{background:#e1f3ed;color:#126c62;border-color:#c8e6dc}
+.stepicon,.secondary{background:#f0e8f3;color:#714778}.step{background:transparent}.step:hover b{color:#087d78}
+.previewcall{background:#e5f3ed;border-color:#cce4db;color:#335e54}.previewcall b{color:#245448}
+.paneltitle{color:#70456e}.resultscore{color:#087d78}.question,.recommendation{background:#f7f1f5;border-color:#eadde7}
+.modal{background:#fffdfb}.switch{color:#087d78}
+.bottomnav button.selected{background:#dff3ed;color:#087d78}
+.profileForm{display:grid!important;gap:15px!important;margin-top:18px!important}
+.profileSection{background:#fffdfb;border:1px solid #e7dce4;border-radius:14px;padding:17px;display:grid;gap:14px}
+.profileSectionHead{display:flex;align-items:center;gap:12px;padding-bottom:11px;border-bottom:1px solid #eee5e8}
+.profileSectionHead>span{width:38px;height:38px;display:grid;place-items:center;background:#f1e4ef;color:#794675;border-radius:11px;flex-shrink:0}
+.profileSection:nth-of-type(2n) .profileSectionHead>span{background:#dff3ed;color:#087d78}
+.profileSectionHead h2{font-size:17px}.profileSectionHead p,.fieldHint{font-size:12px;color:#695e6c;line-height:1.5;font-weight:400}
+.choiceGroup h3{font-size:13px;color:#5c485d;margin:0 0 8px}
+.choicechips{display:flex;flex-wrap:wrap;gap:7px}
+.choicechips button{border:1px solid #dfd5de;background:#fcf8fa;color:#59475a;border-radius:20px;padding:7px 10px;font-size:12px;display:inline-flex;align-items:center;gap:3px}
+.choicechips button:hover{border-color:#a77a9f}.choicechips button.chosen{background:#dff3ed;color:#075e59;border-color:#79b8a8;font-weight:650}
+.institutionPicker{position:relative;display:grid;gap:7px}
+.institutionPicker>label{font-size:13px;font-weight:650;color:#354760}
+.searchField{position:relative;display:flex;align-items:center}.searchField svg{position:absolute;left:12px;color:#78677a;pointer-events:none}
+.workspace .searchField input{padding-left:37px}
+.institutionResults{position:relative;background:#fff;border:1px solid #ddcfdb;border-radius:10px;box-shadow:0 8px 20px #52324e16;max-height:270px;overflow:auto;z-index:2}
+.institutionResults button{width:100%;text-align:left;display:grid;gap:3px;border:0;background:white;color:#382940;padding:9px 12px;border-bottom:1px solid #f1eaf0}
+.institutionResults button:hover,.institutionResults button.highlight{background:#e8f5ef}
+.institutionResults small,.selectedInstitution{display:flex;align-items:center;gap:4px;color:#625b69;font-size:11px}
+.institutionResults b{font-size:13px;font-weight:650}.resultHint{padding:8px 12px;color:#746477;font-size:11px;background:#f6eff4}
+.institutionResults .manualChoice{color:#087d78;font-size:12px;font-weight:700}
+.selectedInstitution{color:#087d78;font-weight:650}
+.successNotice{display:flex;align-items:center;gap:7px;background:#dff3ed;border:1px solid #acd7c8;color:#075e59;border-radius:9px;padding:10px;font-size:13px}
+.profileActions{display:flex;justify-content:flex-end}
+@media(max-width:520px){.profileSection{padding:12px}.choicechips{gap:5px}.choicechips button{padding:6px 8px}.profileActions .primary{width:100%}}
+

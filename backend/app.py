@@ -1,5 +1,6 @@
 """Placement Path API. Run with python -m backend.app."""
 import io
+import json
 import os
 from pathlib import Path
 from datetime import datetime, timezone
@@ -14,6 +15,7 @@ from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from backend.ai import ROLES, get_role, analyze_resume, recommendations, question_for, evaluate_answer
+from backend.institutions import search_institutions, states as institution_states
 
 load_dotenv()
 db = SQLAlchemy()
@@ -93,6 +95,21 @@ def create_app(config=None):
     def roles():
         return jsonify(ROLES)
 
+    @app.get("/api/institutions/states")
+    def states():
+        return jsonify(institution_states())
+
+    @app.get("/api/institutions")
+    def institutions():
+        query = request.args.get("q", "")[:120].strip()
+        state = request.args.get("state", "")[:100].strip()
+        return jsonify(search_institutions(query, state))
+
+    @app.get("/api/profile-options")
+    def profile_options():
+        path = Path(__file__).parent / "data" / "profile_options.json"
+        return jsonify(json.loads(path.read_text(encoding="utf-8")))
+
     @app.post("/api/register")
     def register():
         data = body()
@@ -133,7 +150,14 @@ def create_app(config=None):
     @login_required
     def profile():
         data = body()
-        current_user.profile = {key: str(data.get(key, ""))[:1000] for key in ("education", "projects", "interests", "skills")}
+        profile = {key: str(data.get(key, ""))[:1000] for key in (
+            "education", "projects", "interests", "skills", "institution", "institution_code",
+            "institution_state", "qualification",
+        )}
+        for key in ("technical_skills", "soft_skills", "interest_tags"):
+            values = data.get(key, [])
+            profile[key] = [str(value)[:80] for value in values[:40]] if isinstance(values, list) else []
+        current_user.profile = profile
         db.session.commit()
         return jsonify(current_user.public())
 
